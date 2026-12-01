@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff6a2b" />
+  <title>Ocdec — Coming Soon</title>
+  <meta
+    name="description"
+    content="Ocdec is crafting something new. Developer & Entrepreneur — coming soon from Lucknow, India."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0401'/%3E%3Cpath d='M32 12H22a10 10 0 0 0-10 10v20a10 10 0 0 0 10 10h10' fill='none' stroke='%23e8c7b8' stroke-width='9' stroke-linecap='butt'/%3E%3Cpath d='M32 12h10a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H32' fill='none' stroke='%23ff6a2b' stroke-width='9' stroke-linecap='butt'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./pendulum.js"></script>
+</head>
+<body data-theme="flame" class="is-intro-active">
+  <!-- Soothing Hindi Namaste Opening Overlay -->
+  <div class="namaste-intro" id="namasteIntro" role="presentation" aria-hidden="true">
+    <div class="namaste-aura"></div>
+    <div class="namaste-content">
+      <svg class="namaste-glyph" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+        <path
+          d="M32 12H22a10 10 0 0 0-10 10v20a10 10 0 0 0 10 10h10"
+          fill="none"
+          stroke="#e8c7b8"
+          stroke-width="9"
+          stroke-linecap="butt"
+        />
+        <path
+          d="M32 12h10a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H32"
+          fill="none"
+          stroke="#ff6a2b"
+          stroke-width="9"
+          stroke-linecap="butt"
+        />
+      </svg>
+      <p class="namaste-word" lang="hi">नमस्ते</p>
+      <span class="namaste-line"></span>
+      <span class="namaste-sub">OCDEC &middot; LUCKNOW</span>
+    </div>
+  </div>
+
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <div
+    class="page"
+    style="
+      --bg: #ff6a2b;
+      --ink: #3a1306;
+      --paper: #fff8f1;
+      --sand: #e8c7b8;
+      --tile: #2a0c03;
+      --cord: #1d0802;
+      --obsidian: #130602;
+      --obsidian-soft: #1d0a04;
+      --pd-font: 'Archivo', system-ui, -apple-system, sans-serif;
+      --serif-font: 'Instrument Serif', Georgia, serif;
+      --mono-font: 'JetBrains Mono', ui-monospace, monospace;
+      --hindi-font: 'Noto Sans Devanagari', 'Archivo', system-ui, sans-serif;
+    "
+  >
+    <header class="top">
+      <a class="mark" href="#top" aria-label="Ocdec home">
+        <svg class="brand-glyph" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+          <path
+            d="M32 12H22a10 10 0 0 0-10 10v20a10 10 0 0 0 10 10h10"
+            fill="none"
+            stroke="#e8c7b8"
+            stroke-width="10"
+            stroke-linecap="butt"
+          />
+          <path
+            d="M32 12h10a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H32"
+            fill="none"
+            stroke="#ff6a2b"
+            stroke-width="10"
+            stroke-linecap="butt"
+          />
+        </svg>
+        <span class="brand-word">OCDEC</span>
+        <b>coming soon</b>
+      </a>
+
+      <div class="top-actions">
+        <div class="theme-switcher" role="group" aria-label="Theme mood">
+          <button
+            type="button"
+            class="theme-chip is-active"
+            data-set-theme="flame"
+            title="Flame Orange"
+            aria-label="Flame Orange theme"
+            aria-pressed="true"
+          ></button>
+          <button
+            type="button"
+            class="theme-chip"
+            data-set-theme="obsidian"
+            title="Midnight Obsidian"
+            aria-label="Midnight Obsidian theme"
+            aria-pressed="false"
+          ></button>
+          <button
+            type="button"
+            class="theme-chip"
+            data-set-theme="ivory"
+            title="Warm Ivory"
+            aria-label="Warm Ivory theme"
+            aria-pressed="false"
+          ></button>
+        </div>
+
+        <button
+          type="button"
+          class="sound-btn"
+          id="soundToggleBtn"
+          aria-pressed="false"
+          title="Toggle pendulum tick sound"
+          aria-label="Toggle pendulum tick sound"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path class="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            <line class="sound-mute" x1="22" y1="9" x2="16" y2="15" />
+            <line class="sound-mute" x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+        </button>
+
+        <a class="top-link" href="#personal">Connect</a>
+        <button type="button" class="talk" id="openNotifyBtn">
+          Notify me
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Section 1: Interactive Pendulum Wiper Hero -->
+      <section class="pd pd-upper pd-on" id="heroStage" aria-label="Ocdec Coming Soon interactive hero">
+        <div class="pd-glow" id="pdGlow" aria-hidden="true"></div>
+        <div class="pd-frame" aria-hidden="true">
+          <span class="corner-tick tl"></span>
+          <span class="corner-tick tr"></span>
+          <span class="corner-tick bl"></span>
+          <span class="corner-tick br"></span>
+        </div>
+
+        <h1 class="pd-sr">
+          Ocdec is coming soon. New website almost ready. Stay tuned.
+        </h1>
+
+        <div class="pd-lines" aria-hidden="true">
+          <p class="pd-line pd-q" id="lineQ">
+            <span id="textQ">OCDEC IS&#10;COMING.</span>
+          </p>
+          <p class="pd-line pd-a" id="lineA">
+            <span id="textA">STAY&#10;TUNED.</span>
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="pd-hit"
+          id="hitArea"
+          aria-label="Open launch notification signup"
+        ></button>
+
+        <div class="pd-shadow" id="tileShadow" aria-hidden="true"></div>
+
+        <svg class="pd-cord" id="cordSvg" aria-hidden="true">
+          <path class="pendulum-arc" id="pendulumArc" d="" fill="none" />
+          <line id="cordLine" x1="0" y1="0" x2="0" y2="0"></line>
+          <circle id="cordPin" cx="0" cy="0" r="3.8"></circle>
+        </svg>
+
+        <canvas class="pd-gl" id="glCanvas" aria-hidden="true"></canvas>
+
+        <span
+          class="pd-grab"
+          id="grabHandle"
+          role="slider"
+          aria-label="Grab and throw the Ocdec pendulum tile"
+          aria-valuemin="-45"
+          aria-valuemax="45"
+          aria-valuenow="0"
+          tabindex="0"
+        ></span>
+
+        <!-- Enhanced Corner Live Date & Time Panel (Bottom-Left) -->
+        <button
+          type="button"
+          class="corner-panel corner-clock"
+          id="clockToggleBtn"
+          aria-label="Current local date and time, click to switch 24h or 12h format"
+          title="Click to toggle 24h / 12h"
+        >
+          <span class="panel-top">
+            <span class="panel-label">
+              <span class="clock-dot" aria-hidden="true"></span>
+              LOCAL TIME
+            </span>
+            <span class="panel-badge" id="liveTz">IST</span>
+          </span>
+          <span class="clock-time" id="liveTime">
+            <span id="liveHm">00:00</span><span class="clock-sec" id="liveSec">:00</span><span class="clock-ampm" id="liveAmPm"></span>
+          </span>
+          <span class="panel-sub" id="liveDate">TUE &middot; DEC 01, 2026</span>
+        </button>
+
+        <!-- Opposite Corner Location Panel in Hindi (Bottom-Right) -->
+        <aside class="corner-panel corner-location" aria-label="Studio location Lucknow, India in Hindi">
+          <div class="panel-top">
+            <span class="panel-label">
+              <svg class="loc-pin" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              स्थान &middot; BASE
+            </span>
+            <span class="panel-badge">IN</span>
+          </div>
+          <div class="loc-hindi" lang="hi">लखनऊ, भारत</div>
+          <div class="panel-sub">LUCKNOW, INDIA &middot; 26.84&deg; N</div>
+        </aside>
+
+        <div class="pd-foot">
+          <a class="site-link" href="#personal" id="scrollPersonalLink">
+            Explore &amp; connect <span class="scroll-arrow" aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 2: Personal, LinkedIn, Socials & GitHub Contributions -->
+      <section class="personal-section" id="personal" aria-labelledby="personalHeading">
+        <div class="personal-shell">
+          <div class="personal-header reveal">
+            <div class="personal-intro">
+              <h2 id="personalHeading">
+                Building in public, <em>one commit</em> at a time.
+              </h2>
+            </div>
+
+            <a
+              class="profile-pill"
+              href="https://www.linkedin.com/in/ocdec/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Shivam on LinkedIn"
+            >
+              <img
+                id="ghAvatar"
+                src="https://avatars.githubusercontent.com/u/363433442?v=4"
+                alt="Shivam (Ocdec)"
+                width="52"
+                height="52"
+                loading="lazy"
+              />
+              <div class="profile-meta">
+                <strong id="ghName">Shivam</strong>
+                <span>in/ocdec &middot; लखनऊ, भारत</span>
+              </div>
+              <span class="profile-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Front Row: LinkedIn, Instagram, Direct Mail -->
+            <a
+              class="bento-card bento-social bento-linkedin spotlight-card reveal"
+              href="https://www.linkedin.com/in/ocdec/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-top">
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                  </svg>
+                </span>
+                <span class="arrow-badge" aria-hidden="true">↗</span>
+              </div>
+
+              <div class="social-body">
+                <span class="card-kicker">LinkedIn</span>
+                <h3>linkedin.com/in/ocdec</h3>
+                <p>Developer &amp; Entrepreneur &middot; Ventures, product updates &amp; networking.</p>
+              </div>
+
+              <div class="card-actions">
+                <span class="mail-btn accent">Connect on LinkedIn ↗</span>
+              </div>
+            </a>
+
+            <a
+              class="bento-card bento-social spotlight-card reveal"
+              href="https://www.instagram.com/ocdec/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-top">
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+                  </svg>
+                </span>
+                <span class="arrow-badge" aria-hidden="true">↗</span>
+              </div>
+
+              <div class="social-body">
+                <span class="card-kicker">Instagram</span>
+                <h3>@ocdec</h3>
+                <p>Behind-the-scenes progress, design drops &amp; visual stories.</p>
+              </div>
+
+              <div class="card-actions">
+                <span class="mail-btn secondary">Follow @ocdec ↗</span>
+              </div>
+            </a>
+
+            <article class="bento-card bento-mail spotlight-card reveal">
+              <div class="card-top">
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span class="arrow-badge" aria-hidden="true">@</span>
+              </div>
+
+              <div class="social-body">
+                <span class="card-kicker">Direct Mail</span>
+                <h3 class="mail-address" title="buisnessxshivam@gmail.com">
+                  buisnessxshivam@gmail.com
+                </h3>
+                <p>Projects, collaborations, or early inquiries before launch.</p>
+              </div>
+
+              <div class="card-actions">
+                <a class="mail-btn primary" href="mailto:buisnessxshivam@gmail.com">
+                  Send email ↗
+                </a>
+                <button
+                  type="button"
+                  class="mail-btn secondary"
+                  id="copyEmailBtn"
+                  data-email="buisnessxshivam@gmail.com"
+                >
+                  Copy address
+                </button>
+              </div>
+            </article>
+
+            <!-- GitHub Contributions Showcase Card -->
+            <article class="bento-card bento-github spotlight-card reveal">
+              <div class="card-top">
+                <div class="card-brand">
+                  <span class="icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="card-kicker">GitHub Activity</span>
+                    <h3>github.com/ocdec</h3>
+                  </div>
+                </div>
+
+                <a
+                  class="card-cta"
+                  href="https://github.com/ocdec"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View profile ↗
+                </a>
+              </div>
+
+              <div class="contrib-stats">
+                <div class="stat-item">
+                  <span class="stat-value" id="contribTotal">431</span>
+                  <span class="stat-label">Contributions (Last Year)</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="contribStreak">Active</span>
+                  <span class="stat-label">Current Momentum</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="contribPeak">5 / day</span>
+                  <span class="stat-label">Peak Daily Output</span>
+                </div>
+              </div>
+
+              <div class="heatmap-wrap" id="heatmapWrap">
+                <div class="heatmap-months" id="heatmapMonths" aria-hidden="true"></div>
+                <div class="heatmap-grid" id="heatmapGrid" role="img" aria-label="GitHub contribution heatmap for ocdec"></div>
+              </div>
+
+              <div class="heatmap-footer">
+                <span class="heatmap-tooltip" id="heatmapTooltip">
+                  Last 12 months of public activity
+                </span>
+                <div class="heatmap-legend" aria-hidden="true">
+                  <span>Less</span>
+                  <i data-level="0"></i>
+                  <i data-level="1"></i>
+                  <i data-level="2"></i>
+                  <i data-level="3"></i>
+                  <i data-level="4"></i>
+                  <span>More</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <footer class="personal-footer">
+            <span>
+              Made with <span class="footer-heart" aria-label="love">&hearts;</span>
+              <span class="footer-sep" aria-hidden="true">&middot;</span>
+              &copy; 2026 Ocdec &middot; Crafted by Shivam
+            </span>
+            <div class="footer-links">
+              <a href="#top">Back to pendulum &uarr;</a>
+              <button type="button" class="footer-notify" id="footerNotifyBtn">
+                Join waitlist
+              </button>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Heatmap Popover Tooltip -->
+  <div class="hm-floating-tip" id="hmFloatingTip" role="tooltip" hidden></div>
+
+  <!-- Launch Notification Modal -->
+  <div
+    class="modal-backdrop"
+    id="notifyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <button
+        type="button"
+        class="modal-close"
+        id="closeNotifyBtn"
+        aria-label="Close notification modal"
+      >
+        &times;
+      </button>
+
+      <div class="modal-badge">
+        <svg class="brand-glyph" viewBox="0 0 64 64" width="16" height="16" aria-hidden="true">
+          <path
+            d="M32 12H22a10 10 0 0 0-10 10v20a10 10 0 0 0 10 10h10"
+            fill="none"
+            stroke="#e8c7b8"
+            stroke-width="10"
+            stroke-linecap="butt"
+          />
+          <path
+            d="M32 12h10a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H32"
+            fill="none"
+            stroke="#ff6a2b"
+            stroke-width="10"
+            stroke-linecap="butt"
+          />
+        </svg>
+        <span>OCDEC &middot; LAUNCHING 2026</span>
+      </div>
+
+      <h2 id="modalTitle">We're putting the final swing on it.</h2>
+      <p class="modal-copy">
+        Our new digital studio experience is nearly ready. Leave your email and we'll let you know the moment Ocdec goes live.
+      </p>
+
+      <form class="notify-form" id="notifyForm">
+        <label class="sr-only" for="notifyEmail">Email address</label>
+        <input
+          type="text"
+          name="_honey"
+          id="notifyHoney"
+          class="sr-only"
+          tabindex="-1"
+          autocomplete="off"
+        />
+        <input
+          id="notifyEmail"
+          type="email"
+          name="email"
+          placeholder="you@company.com"
+          autocomplete="email"
+          required
+        />
+        <button type="submit" id="notifySubmitBtn">Notify me</button>
+      </form>
+
+      <p class="notify-status" id="notifyStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</body>
+</html>
